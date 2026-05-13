@@ -67,6 +67,10 @@ const Login = () => {
     return <Navigate to="/app" replace />
   }
 
+  const handleKakaoLogin=()=>{
+    window.location.href = `${import.meta.env.VITE_API_URL}/api/auth/kakao`
+  }
+
   return (
     <section className='auth'>
       <div className="inner">
@@ -108,6 +112,7 @@ const Login = () => {
             <Link to="/signup">
               <Button text="회원가입하기" icons />
             </Link>
+            <Button onClick={handleKakaoLogin} text="카카오로그인" icons='kakao' className="kakao"/>
           </div>
         </div>
       </div>
